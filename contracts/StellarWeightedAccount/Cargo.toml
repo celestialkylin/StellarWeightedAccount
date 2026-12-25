@@ -1,0 +1,18 @@
+[package]
+name = "soroban_weighted_account"
+version = "0.0.1"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["lib", "cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true, features = ["hazmat-address"] }
+soroban-env-common = { version = "^30", default-features = false }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+ed25519-dalek = "2.1.1"
+ml-dsa = { version = "0.1.1", default-features = false, features = ["alloc"] }
